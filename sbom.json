@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-01T10:19:40Z",
+  "generated": "2026-12-05T22:33:05Z",
   "image": "radicale",
   "tags": {
     "latest": {
-      "app_version": "3.9.2",
+      "app_version": "3.9.3",
       "arch": "amd64",
-      "generated": "2026-12-01T10:18:58Z",
+      "generated": "2026-12-05T22:32:24Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -266,7 +266,7 @@
               "MIT"
             ],
             "name": "expat",
-            "version": "2.10.0"
+            "version": "2.10.0_1"
           },
           {
             "licenses": [
@@ -274,7 +274,7 @@
               "LGPL21+"
             ],
             "name": "gettext-runtime",
-            "version": "1.0_1"
+            "version": "1.0_2"
           },
           {
             "licenses": [
@@ -295,7 +295,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.0"
+            "version": "3.8.0_1"
           },
           {
             "licenses": [
@@ -330,14 +330,14 @@
               "PSFL"
             ],
             "name": "python312",
-            "version": "3.12.16"
+            "version": "3.12.16_1"
           },
           {
             "licenses": [
               "GPLv3"
             ],
             "name": "readline",
-            "version": "8.3.6"
+            "version": "8.3.6_1"
           },
           {
             "licenses": [
@@ -362,12 +362,12 @@
           {
             "name": "Radicale",
             "purl": "",
-            "version": "3.9.2"
+            "version": "3.9.3"
           },
           {
             "name": "bcrypt",
             "purl": "",
-            "version": "5.0.0"
+            "version": "5.1.0"
           },
           {
             "name": "defusedxml",
@@ -380,14 +380,9 @@
             "version": "21.12"
           },
           {
-            "name": "libpass",
-            "purl": "",
-            "version": "1.9.5.post0"
-          },
-          {
             "name": "passlib",
             "purl": "",
-            "version": "1.9.5"
+            "version": "1.9.6"
           },
           {
             "name": "pip",
@@ -431,10 +426,10 @@
         "java": 0,
         "node": 0,
         "php": 0,
-        "python": 12,
+        "python": 11,
         "ruby": 0,
         "rust": 0,
-        "total": 61
+        "total": 60
       }
     }
   }

@@ -18,12 +18,67 @@ A simple CalDAV (calendar) and CardDAV (contact) server.
 | **Source** | [https://github.com/daemonless/opencloud-radicale](https://github.com/daemonless/opencloud-radicale) |
 | **Website** | [https://radicale.org/](https://radicale.org/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
+# !!! WARNING "Work in Progress"
+This image is functional but may change significantly in a future release.
+
+## Intended for use with OpenCloud stack
+This image can be used with [OpenCloud](https://daemonless.io/images/opencloud) to provide personal address books
+and calendars for each OpenCloud user.  
+The image relies on OpenCloud acting as an authenticating reverse proxy for radicale. Using it as a standalone
+radicale server is probably not a good idea.
+
+## Integrate with OpenCloud
+To intergrate the radicale service with OpenCloud, you need to add a proxy configuration to OpenCloud.
+  Create the file `/path/to/container/opencloud/config/proxy.yaml` with this content (or add the content below
+to your existing `proxy.yaml` configuration file):
+```yaml
+additional_policies:
+  - name: default
+    routes:
+      - endpoint: /caldav/
+        backend: http://radicale:5232
+        remote_user_header: X-Remote-User
+        skip_x_access_token: true
+        additional_headers:
+          - X-Script-Name: /caldav
+      - endpoint: /.well-known/caldav
+        backend: http://radicale:5232
+        remote_user_header: X-Remote-User
+        skip_x_access_token: true
+        additional_headers:
+          - X-Script-Name: /caldav
+      - endpoint: /carddav/
+        backend: http://radicale:5232
+        remote_user_header: X-Remote-User
+        skip_x_access_token: true
+        additional_headers:
+          - X-Script-Name: /carddav
+      - endpoint: /.well-known/carddav
+        backend: http://radicale:5232
+        remote_user_header: X-Remote-User
+        skip_x_access_token: true
+        additional_headers:
+          - X-Script-Name: /carddav
+```
+Add the `radicale` service to your existing compose file for the OpenCloud stack by merging this:
+```yaml
+services:
+  opencloud:
+    depends_on:
+      - radicale
+  radicale:
+    image: ghcr.io/daemonless/opencloud-radicale:latest
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+    volumes:
+      - /path/to/containers/opencloud-radicale:/config
+    restart: unless-stopped
+```
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -108,6 +163,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **OpenCloud-Radicale** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install opencloud-radicale
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -153,65 +216,10 @@ Open `http://<server>:5232` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `5232` | TCP | Web UI |
 
-# !!! WARNING "Work in Progress"
-This image is functional but may change significantly in a future release.
-
-## Intended for use with OpenCloud stack
-This image can be used with [OpenCloud](https://daemonless.io/images/opencloud) to provide personal address books
-and calendars for each OpenCloud user.  
-The image relies on OpenCloud acting as an authenticating reverse proxy for radicale. Using it as a standalone
-radicale server is probably not a good idea.
-
-## Integrate with OpenCloud
-To intergrate the radicale service with OpenCloud, you need to add a proxy configuration to OpenCloud.
-  Create the file `/path/to/container/opencloud/config/proxy.yaml` with this content (or add the content below
-to your existing `proxy.yaml` configuration file):
-```yaml
-additional_policies:
-  - name: default
-    routes:
-      - endpoint: /caldav/
-        backend: http://radicale:5232
-        remote_user_header: X-Remote-User
-        skip_x_access_token: true
-        additional_headers:
-          - X-Script-Name: /caldav
-      - endpoint: /.well-known/caldav
-        backend: http://radicale:5232
-        remote_user_header: X-Remote-User
-        skip_x_access_token: true
-        additional_headers:
-          - X-Script-Name: /caldav
-      - endpoint: /carddav/
-        backend: http://radicale:5232
-        remote_user_header: X-Remote-User
-        skip_x_access_token: true
-        additional_headers:
-          - X-Script-Name: /carddav
-      - endpoint: /.well-known/carddav
-        backend: http://radicale:5232
-        remote_user_header: X-Remote-User
-        skip_x_access_token: true
-        additional_headers:
-          - X-Script-Name: /carddav
-```
-Add the `radicale` service to your existing compose file for the OpenCloud stack by merging this:
-```yaml
-services:
-  opencloud:
-    depends_on:
-      - radicale
-  radicale:
-    image: ghcr.io/daemonless/opencloud-radicale:latest
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=UTC
-    volumes:
-      - /path/to/containers/opencloud-radicale:/config
-    restart: unless-stopped
-```
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
