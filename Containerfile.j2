@@ -46,7 +46,7 @@ LABEL org.opencontainers.image.title="{{ title }}" \
       org.opencontainers.image.licenses="GPL-3.0" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Utilities" \
+      io.daemonless.category="{{ category }}" \
 {%- if ports %}
       io.daemonless.port="{{ ports[0].port }}" \
 {%- endif %}
